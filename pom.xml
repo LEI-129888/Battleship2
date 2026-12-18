@@ -70,7 +70,7 @@
 		<maven.javadoc.version>3.11.2</maven.javadoc.version>
 		<jacoco.version>0.8.14</jacoco.version>
 
-		<apache.log4j.version>2.20.0</apache.log4j.version>
+		<apache.log4j.version>2.25.4</apache.log4j.version>
 
 		<jackson.version>2.18.11</jackson.version>
 
