@@ -240,11 +240,49 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-site-plugin</artifactId>
-				<version>3.12.0</version>
+				<version>3.21.0</version>
 				<configuration>
+					<!-- mvn site escreve o site do projeto em docs/ (servido pelo GitHub Pages) -->
 					<outputDirectory>${project.basedir}/docs</outputDirectory>
 				</configuration>
 			</plugin>
 		</plugins>
 	</build>
+
+	<!-- Relatórios incluídos no site gerado por "mvn site" -->
+	<reporting>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-project-info-reports-plugin</artifactId>
+				<version>3.9.0</version>
+				<reportSets>
+					<reportSet>
+						<!-- Sem o relatório "index": a página inicial (docs/index.html) é o README
+						     convertido em HTML, em src/site/resources/index.html -->
+						<reports>
+							<report>summary</report>
+							<report>team</report>
+							<report>dependencies</report>
+							<report>dependency-info</report>
+							<report>plugins</report>
+						</reports>
+					</reportSet>
+				</reportSets>
+			</plugin>
+			<plugin>
+				<!-- O javadoc fica em docs/apidocs/ -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.11.2</version>
+				<reportSets>
+					<reportSet>
+						<reports>
+							<report>javadoc</report>
+						</reports>
+					</reportSet>
+				</reportSets>
+			</plugin>
+		</plugins>
+	</reporting>
 </project>
